@@ -1,0 +1,8 @@
+# TumbleYard — local-only artefacts, never committed
+out/
+out2/
+shots-local/
+*.log
+.DS_Store
+Thumbs.db
+node_modules/

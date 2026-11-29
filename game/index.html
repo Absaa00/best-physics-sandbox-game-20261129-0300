@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TumbleYard — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="480"></canvas>
+
+  <div id="toolbar" class="panel">
+    <div class="row">
+    <div class="brand">TUMBLE<span>YARD</span></div>
+    <div class="group" id="tools">
+      <button data-tool="drag" class="tool active" title="Drag &amp; throw parts (1)">Drag</button>
+      <button data-tool="box" class="tool" title="Spawn a crate (2)">Crate</button>
+      <button data-tool="ball" class="tool" title="Spawn a ball (3)">Ball</button>
+      <button data-tool="plank" class="tool" title="Spawn a plank (4)">Plank</button>
+      <button data-tool="wheel" class="tool" title="Spawn a wheel — drops onto crates and pins itself (5)">Wheel</button>
+      <button data-tool="balloon" class="tool" title="Spawn a balloon — it floats away (6)">Balloon</button>
+      <button data-tool="bomb" class="tool" title="Spawn a bomb — 1.2 s fuse (7)">Bomb</button>
+      <button data-tool="eraser" class="tool" title="Remove a part (8)">Erase</button>
+      <button data-tool="rotate" class="tool" title="Rotate a part 30° (9)">Rotate</button>
+    </div>
+    <div class="group" id="controls">
+      <button id="pauseBtn" title="Pause / resume (Space)">Pause</button>
+      <label class="grav">Gravity <input id="gravSlider" type="range" min="20" max="200" value="100"> <span id="gravVal">1.0&times;</span></label>
+      <button id="clearBtn" title="Clear all parts (C)">Clear</button>
+      <button id="soundBtn" title="Toggle sound">Sound: on</button>
+    </div>
+    </div>
+    <div class="row">
+    <div class="group" id="builds">
+      <button data-preset="tower" title="Stack a tower">Tower</button>
+      <button data-preset="car" title="Build a motorised rover">Rover</button>
+      <button data-preset="bridge" title="Span a bridge">Bridge</button>
+      <button data-preset="domino" title="Line up dominoes">Dominoes</button>
+      <button data-preset="wrecker" title="Hang a wrecking ball">Wrecker</button>
+      <button data-preset="pyramid" title="Stack a pyramid of balls">Pyramid</button>
+    </div>
+    <div class="stats" id="stats">0 parts &middot; 0 joints</div>
+    </div>
+  </div>
+
+  <div id="hint">Click a part to build — drag to throw it. Wheels pin themselves to crates. A / D drives the rover. Space pauses.</div>
+  <div id="toast"></div>
+  <div id="shotCaption"></div>
+</div>
+<script src="physics.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
